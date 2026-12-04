@@ -42,7 +42,7 @@ def apply_edit(text, instructions):
         return text
 
     # 3. REMOVE lines containing specific text
-    match_remove = re.search(r'remove\s*(?:lines?|all)\s*(?:containing|with)\s*['"](.+?)['"]', instructions, re.IGNORECASE)
+    match_remove = re.search(r"remove\s*(?:lines?|all)\s*(?:containing|with)\s*['\"](.+?)['\"]", instructions, re.IGNORECASE)
     if match_remove:
         remove_text = match_remove.group(1)
         lines = text.split('\n')
@@ -50,8 +50,8 @@ def apply_edit(text, instructions):
         return '\n'.join(filtered)
 
     # 4. ADD text to the top or bottom
-    match_add_top = re.search(r'add\s*['"](.+?)['"]\s*to\s*(?:top|beginning)', instructions, re.IGNORECASE)
-    match_add_bottom = re.search(r'add\s*['"](.+?)['"]\s*to\s*(?:bottom|end)', instructions, re.IGNORECASE)
+    match_add_top = re.search(r"add\s*['\"](.+?)['\"]\s*to\s*(?:top|beginning)", instructions, re.IGNORECASE)
+    match_add_bottom = re.search(r"add\s*['\"](.+?)['\"]\s*to\s*(?:bottom|end)", instructions, re.IGNORECASE)
     if match_add_top:
         return match_add_top.group(1) + "\n" + text
     if match_add_bottom:
