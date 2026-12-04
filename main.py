@@ -46,8 +46,11 @@ async def process_document(
 
 @app.get("/download/{file_id}")
 async def download_file(file_id: str, background_tasks: BackgroundTasks):
-    file_path = f"temp/{file_id}"
-    if not os.path.exists(file_path):
+    # Download IDs are generated UUID filenames; reject path traversal attempts.
+    if os.path.basename(file_id) != file_id or file_id in (".", ".."):
+        raise HTTPException(status_code=404, detail="File not found or expired")
+    file_path = os.path.join("temp", file_id)
+    if not os.path.isfile(file_path):
         raise HTTPException(status_code=404, detail="File not found or expired")
     
     background_tasks.add_task(os.remove, file_path)
